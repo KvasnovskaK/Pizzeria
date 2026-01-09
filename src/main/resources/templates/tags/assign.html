@@ -1,0 +1,55 @@
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.w3.org/1999/xhtml"
+      layout:decorate="~{layout}">
+
+<section layout:fragment="content">
+
+    <div class="admin-tag-assign">
+
+        <h2 th:text="'Priradiť tag: ' + ${tag.name}"></h2>
+
+        <form th:action="@{/admin/tags/assign/{id}(id=${tag.id})}"
+              method="post"
+              class="form-card">
+
+            <div class="table-wrapper">
+                <table class="admin-table">
+
+                    <thead>
+                    <tr>
+                        <th></th>
+                        <th>Názov pizze</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr th:each="pizza : ${pizzas}">
+                        <td>
+                            <input type="checkbox"
+                                   name="pizzaIds"
+                                   th:value="${pizza.id}"
+                                   th:checked="${pizza.tags.contains(tag)}">
+                        </td>
+                        <td th:text="${pizza.name}"></td>
+                    </tr>
+                    </tbody>
+
+                </table>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">
+                    Uložiť
+                </button>
+
+                <a th:href="@{/admin/tags}" class="btn-secondary">
+                    Späť
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+</html>

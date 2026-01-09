@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="sk"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      layout:decorate="~{layout}">
+
+<head>
+    <title>Kuchyňa</title>
+</head>
+
+<body>
+<div layout:fragment="content">
+
+    <div class="cook-dashboard">
+
+        <!-- ===== ČAKAJÚCE OBJEDNÁVKY ===== -->
+        <h2>⏳ Čakajúce objednávky</h2>
+
+        <div th:if="${#lists.isEmpty(pendingOrders)}" class="empty-state">
+            <p>Žiadne čakajúce objednávky.</p>
+        </div>
+
+        <div th:if="${not #lists.isEmpty(pendingOrders)}"
+             class="orders-list">
+
+            <div th:each="order : ${pendingOrders}"
+                 class="order-card pending">
+
+                <div class="order-info">
+                    <strong>Objednávka #<span th:text="${order.id}"></span></strong>
+                </div>
+
+                <div class="order-actions">
+                    <a th:href="@{/cook/orders/{id}(id=${order.id})}"
+                       class="btn-secondary">
+                        Detail
+                    </a>
+
+                    <form th:action="@{/cook/orders/{id}/take(id=${order.id})}"
+                          method="post">
+
+                        <input type="hidden"
+                               th:name="${_csrf.parameterName}"
+                               th:value="${_csrf.token}"/>
+
+                        <button type="submit" class="btn-primary">
+                            Prevziať objednávku
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <hr/>
+
+        <!-- ===== OBJEDNÁVKY NA PRÍPRAVU ===== -->
+        <h2>🔥 Pripravujúce objednávky</h2>
+
+        <div th:if="${#lists.isEmpty(myOrders)}" class="empty-state">
+            <p>Momentálne nepripravujete žiadne objednávky.</p>
+        </div>
+
+        <div th:if="${not #lists.isEmpty(myOrders)}"
+             class="orders-list">
+
+            <div th:each="order : ${myOrders}"
+                 class="order-card preparing">
+
+                <div class="order-info">
+                    <strong>Objednávka #<span th:text="${order.id}"></span></strong>
+
+                    <span th:if="${order.status == 'ready'}"
+                          class="status ready">
+                        ✔️ Pripravená
+                    </span>
+                </div>
+
+                <div class="order-actions">
+                    <a th:href="@{/cook/orders/{id}(id=${order.id})}"
+                       class="btn-secondary">
+                        Detail
+                    </a>
+
+                    <form th:if="${order.status == 'preparing'}"
+                          th:action="@{/cook/orders/{id}/finish(id=${order.id})}"
+                          method="post">
+
+                        <input type="hidden"
+                               th:name="${_csrf.parameterName}"
+                               th:value="${_csrf.token}"/>
+
+                        <button type="submit" class="btn-success">
+                            Dokončená
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+</body>
+</html>

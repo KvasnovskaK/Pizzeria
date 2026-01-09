@@ -1,0 +1,107 @@
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.w3.org/1999/xhtml"
+      layout:decorate="~{layout}">
+
+<section layout:fragment="content" class="account-edit-page">
+
+    <h1 class="account-edit-title">Úprava profilu</h1>
+
+    <div th:if="${error != null}"
+         class="field-error"
+         th:text="${error}">
+    </div>
+
+    <form th:action="${adminEdit} ? @{/admin/users/{id}/edit(id=${user.id})} : @{/account/edit}"
+          method="post"
+          th:object="${user}"
+          enctype="multipart/form-data"
+          class="account-edit-form">
+
+        <input type="hidden" name="adminEdit" th:value="${adminEdit}">
+        <input type="hidden" name="userId" th:value="${user.id}">
+
+        <!-- EMAIL -->
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email"
+                   th:field="*{email}"
+                   required>
+        </div>
+
+        <!-- MENO -->
+        <div class="form-group">
+            <label>Meno</label>
+            <input type="text"
+                   th:field="*{firstName}"
+                   required>
+        </div>
+
+        <!-- PRIEZVISKO -->
+        <div class="form-group">
+            <label>Priezvisko</label>
+            <input type="text"
+                   th:field="*{lastName}"
+                   required>
+        </div>
+
+        <!-- TELEFÓN -->
+        <div class="form-group">
+            <label>Telefón</label>
+            <input type="text"
+                   th:field="*{phone}"
+                   placeholder="09xxxxxxxx alebo +4219xxxxxxxx">
+        </div>
+
+        <!-- ADRESA -->
+        <div class="form-group">
+            <label>Adresa</label>
+            <input type="text"
+                   th:field="*{address}">
+        </div>
+
+        <!-- PROFILOVÁ FOTKA -->
+        <div class="form-group">
+            <label>Profilová fotka</label>
+            <input type="file"
+                   name="profileImageFile"
+                   accept="image/*">
+        </div>
+
+        <div class="profile-preview"
+             th:if="${user.profileImage != null}">
+            <img th:src="@{/uploads/profile/{img}(img=${user.profileImage})}"
+                 alt="Profilová fotka">
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="form-actions">
+
+            <button type="submit"
+                    class="btn-primary">
+                Uložiť
+            </button>
+
+            <a th:if="${adminEdit}"
+               th:href="@{/admin/users}"
+               class="btn-secondary">
+                Zrušiť
+            </a>
+
+            <a th:unless="${adminEdit}"
+               th:href="@{/account}"
+               class="btn-secondary">
+                Zrušiť
+            </a>
+
+            <a th:if="${adminEdit}"
+               th:href="@{/admin/users/{id}/password(id=${user.id})}"
+               class="btn-link">
+                Zmeniť heslo
+            </a>
+
+        </div>
+
+    </form>
+
+</section>
+</html>

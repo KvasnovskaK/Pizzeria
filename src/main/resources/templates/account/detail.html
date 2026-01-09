@@ -1,0 +1,60 @@
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.w3.org/1999/xhtml"
+      layout:decorate="~{layout}">
+
+<section layout:fragment="content" class="account-page">
+
+    <h1 class="account-title">Môj účet</h1>
+
+    <div class="account-card">
+
+        <div class="account-avatar">
+            <img th:src="${user.profileImage != null}
+                ? @{/uploads/profile/{img}(img=${user.profileImage})}
+                : @{/uploads/profile/default-avatar.png}"
+                 alt="Profilová fotka">
+        </div>
+
+        <div class="account-info">
+            <p><strong>Email:</strong>
+                <span th:text="${user.email}"></span>
+            </p>
+
+            <p><strong>Meno:</strong>
+                <span th:text="${user.firstName + ' ' + user.lastName}"></span>
+            </p>
+
+            <p><strong>Telefón:</strong>
+                <span th:text="${user.phone}"></span>
+            </p>
+
+            <p><strong>Adresa:</strong>
+                <span th:text="${user.address}"></span>
+            </p>
+        </div>
+
+        <div class="account-actions">
+
+            <a th:if="${adminEdit}"
+               th:href="@{/admin/users/{id}/edit(id=${user.id})}"
+               class="btn-primary">
+                Upraviť
+            </a>
+
+            <a th:unless="${adminEdit}"
+               th:href="@{/account/edit}"
+               class="btn-primary">
+                Upraviť
+            </a>
+
+            <a th:href="@{/account/password}"
+               class="btn-secondary">
+                Zmeniť heslo
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+</html>

@@ -1,0 +1,78 @@
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.w3.org/1999/xhtml"
+      layout:decorate="~{layout}">
+
+<section layout:fragment="content">
+
+    <div class="admin-page">
+
+    <div class="admin-back">
+        <a th:href="@{/admin}" class="back-link">
+            ← Späť na administráciu
+        </a>
+    </div>
+
+    <div class="admin-header">
+        <h1>Pizze</h1>
+
+        <a th:href="@{/admin/pizza/new}" class="btn-primary">
+            + Nová pizza
+        </a>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="admin-table">
+
+            <thead>
+            <tr>
+                <th>Názov</th>
+                <th>Aktívna</th>
+                <th>Akcie</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="p : ${pizzas}">
+                <td th:text="${p.name}"></td>
+
+                <td>
+                    <span th:if="${p.active}" class="status active">Áno</span>
+                    <span th:unless="${p.active}" class="status inactive">Nie</span>
+                </td>
+
+                <td class="actions">
+
+                    <a th:href="@{/admin/pizza/edit/{id}(id=${p.id})}"
+                       class="btn-secondary">
+                        Upraviť
+                    </a>
+
+                    <form th:if="${p.active}"
+                          th:action="@{/admin/pizza/{id}/deactivate(id=${p.id})}"
+                          method="post"
+                          class="inline-form">
+                        <button type="submit" class="btn-danger">
+                            Deaktivovať
+                        </button>
+                    </form>
+
+                    <form th:unless="${p.active}"
+                          th:action="@{/admin/pizza/{id}/activate(id=${p.id})}"
+                          method="post"
+                          class="inline-form">
+                        <button type="submit" class="btn-success">
+                            Aktivovať
+                        </button>
+                    </form>
+
+                </td>
+            </tr>
+            </tbody>
+
+        </table>
+    </div>
+
+    </div>
+
+</section>
+</html>

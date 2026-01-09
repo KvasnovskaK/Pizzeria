@@ -1,0 +1,89 @@
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.w3.org/1999/xhtml"
+      layout:decorate="~{layout}">
+
+<section layout:fragment="content">
+
+    <div class="admin-pizza-form">
+
+        <h1 th:text="${isEdit} ? 'Úprava pizze' : 'Nová pizza'"></h1>
+
+        <form th:action="${isEdit} ?
+                @{/admin/pizza/edit/{id}(id=${pizza.id})} :
+                @{/admin/pizza/new}"
+              method="post"
+              th:object="${pizza}"
+              enctype="multipart/form-data"
+              class="form-card">
+
+            <!-- NÁZOV -->
+            <div class="form-group">
+                <label>Názov</label>
+                <input type="text" th:field="*{name}" required>
+            </div>
+
+            <!-- POPIS -->
+            <div class="form-group">
+                <label>Popis</label>
+                <textarea th:field="*{description}" rows="4"></textarea>
+            </div>
+
+            <!-- OBRÁZOK -->
+            <div class="form-group">
+                <label>Obrázok</label>
+                <input type="file" name="imageFile" accept="image/*">
+            </div>
+
+            <!-- NÁHĽAD -->
+            <div th:if="${pizza.imageUrl}" class="image-preview">
+                <img th:src="@{/images/pizza/{img}(img=${pizza.imageUrl})}"
+                     alt="Pizza obrázok">
+            </div>
+
+            <!-- INGREDIENCIE -->
+            <div class="form-section">
+                <h3>Ingrediencie</h3>
+
+                <div class="checkbox-grid">
+                    <label th:each="i : ${ingredients}">
+                        <input type="checkbox"
+                               name="ingredientIds"
+                               th:value="${i.id}"
+                               th:checked="${pizza.ingredients.contains(i)}">
+                        <span th:text="${i.name}"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- TAGY -->
+            <div class="form-section">
+                <h3>Tagy</h3>
+
+                <div class="checkbox-grid">
+                    <label th:each="t : ${tags}">
+                        <input type="checkbox"
+                               name="tagIds"
+                               th:value="${t.id}"
+                               th:checked="${pizza.tags.contains(t)}">
+                        <span th:text="${t.name}"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- AKCIE -->
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">
+                    Uložiť
+                </button>
+
+                <a th:href="@{/admin/pizza}" class="btn-secondary">
+                    Zrušiť
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+</html>

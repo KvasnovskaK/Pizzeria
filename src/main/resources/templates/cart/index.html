@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="sk"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      layout:decorate="~{layout}">
+
+<head>
+    <title>Košík</title>
+</head>
+
+<body>
+<div layout:fragment="content" class="cart-page">
+
+    <h1 class="page-title">🛒 Košík</h1>
+
+    <!-- PRÁZDNY KOŠÍK -->
+    <div th:if="${cart.empty}" class="empty-cart">
+        <p>Košík je prázdny.</p>
+        <a th:href="@{/pizza}" class="btn-link">Prejsť na ponuku</a>
+    </div>
+
+    <!-- KOŠÍK S POLOŽKAMI -->
+    <div th:unless="${cart.empty}" class="cart-layout">
+
+        <!-- POLOŽKY -->
+        <form th:action="@{/cart/update}" method="post" class="cart-items">
+
+            <input type="hidden"
+                   th:name="${_csrf.parameterName}"
+                   th:value="${_csrf.token}" />
+
+            <div class="cart-item"
+                 th:each="entry : ${cart.items}">
+
+                <div class="item-info">
+                    <strong th:text="${entry.value.pizza.name}"></strong>
+                    <span class="item-size"
+                          th:text="'Veľkosť: ' + ${entry.value.size.sizeName}"></span>
+                </div>
+
+                <div class="item-price"
+                     th:text="${entry.value.unitPrice} + ' €'"></div>
+
+                <div class="item-qty">
+                    <input type="hidden"
+                           name="keys"
+                           th:value="${entry.key}" />
+
+                    <input type="number"
+                           name="quantities"
+                           th:value="${entry.value.quantity}"
+                           min="1" />
+                </div>
+
+                <div class="item-total"
+                     th:text="${entry.value.totalPrice} + ' €'"></div>
+
+                <div class="item-remove">
+                    <button type="submit"
+                            formaction="/cart/remove"
+                            name="key"
+                            th:value="${entry.key}"
+                            class="remove-btn">
+                        ✕
+                    </button>
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn-secondary">
+                Uložiť zmeny
+            </button>
+        </form>
+
+        <!-- SÚHRN -->
+        <aside class="cart-summary">
+
+            <h3>Sumár objednávky</h3>
+
+            <div class="summary-row">
+                <span>Celková suma</span>
+                <strong th:text="${cart.totalPrice} + ' €'"></strong>
+            </div>
+
+            <form th:action="@{/orders/create}" method="post">
+                <input type="hidden"
+                       th:name="${_csrf.parameterName}"
+                       th:value="${_csrf.token}" />
+                <button type="submit" class="btn-primary">
+                    Objednať
+                </button>
+            </form>
+
+            <a th:href="@{/pizza}" class="back-link">
+                ← Späť na ponuku
+            </a>
+
+        </aside>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,1124 @@
+/* ===== ADMIN DASHBOARD ===== */
+.admin-dashboard {
+    max-width: 1000px;
+    margin: 60px auto;
+    text-align: center;
+}
+
+.admin-dashboard h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.admin-subtitle {
+    color: #666;
+    margin-bottom: 40px;
+    font-size: 16px;
+}
+
+/* ===== GRID ===== */
+.admin-actions-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+
+/* ===== ACTION CARD ===== */
+.admin-action-card {
+    width: 100%;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 28px 32px;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
+
+    text-decoration: none;
+    color: #333;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+
+.admin-action-card span {
+    margin-top: 6px;
+}
+
+/* ICON SIZE */
+.admin-action-card {
+    font-size: 36px;
+}
+
+.admin-action-card span {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+/* HOVER */
+.admin-action-card:hover {
+    transform: translateX(6px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+    color: #e53935;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 600px) {
+    .admin-actions-grid {
+        max-width: 100%;
+        padding: 0 16px;
+    }
+
+    .admin-action-card {
+        padding: 24px 20px;
+    }
+}
+
+
+
+/* ===== ADMIN USERS PAGE ===== */
+.admin-users-page {
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+.admin-users-page h1 {
+    margin: 20px 0 30px;
+    font-size: 28px;
+}
+
+
+/* ===== TABLE WRAPPER ===== */
+.table-wrapper {
+    overflow-x: auto;
+}
+
+/* ===== TABLE ===== */
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.admin-table thead {
+    background: #f5f5f5;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 14px 16px;
+    text-align: left;
+}
+
+.admin-table th {
+    font-weight: 600;
+    font-size: 14px;
+    color: #444;
+}
+
+.admin-table tr:not(:last-child) td {
+    border-bottom: 1px solid #eee;
+}
+
+/* ===== ROLE FORM ===== */
+.role-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.role-form select {
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+/* ===== BUTTONS ===== */
+.btn-small {
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: none;
+    background: #e53935;
+    color: #fff;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.btn-small:hover {
+    background: #c62828;
+}
+
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+    .admin-users-page {
+        margin: 30px 16px;
+    }
+
+    .admin-table th,
+    .admin-table td {
+        padding: 12px;
+    }
+}
+
+
+
+/* ===== ADMIN ORDERS PAGE ===== */
+.admin-orders-page {
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+.admin-orders-page h1 {
+    margin: 20px 0 30px;
+    font-size: 28px;
+}
+
+/* ===== BACK LINK ===== */
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+/* ===== FILTER ===== */
+.filter-box {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    margin-bottom: 30px;
+}
+
+.filter-box h3 {
+    margin-bottom: 15px;
+}
+
+.filter-row {
+    margin-bottom: 15px;
+}
+
+.filter-row.inline {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.filter-row label {
+    font-weight: 500;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.filter-row input,
+.filter-row select {
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.filter-actions {
+    display: flex;
+    gap: 16px;
+    margin-top: 10px;
+}
+
+/* ===== TABLE ===== */
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 14px 16px;
+    text-align: left;
+}
+
+.admin-table thead {
+    background: #f5f5f5;
+}
+
+.admin-table tr:not(:last-child) td {
+    border-bottom: 1px solid #eee;
+}
+
+/* ===== STATUS ===== */
+.status {
+    font-weight: 500;
+}
+
+/* ===== PAGINATION ===== */
+.pagination {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin: 30px 0;
+}
+
+.pagination a {
+    text-decoration: none;
+    color: #444;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+
+.pagination a.active {
+    background: #e53935;
+    color: #fff;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+    .admin-orders-page {
+        margin: 30px 16px;
+    }
+
+    .filter-row.inline {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+
+/* ===== ADMIN ORDER DETAIL ===== */
+.admin-order-detail {
+    max-width: 1000px;
+    margin: 40px auto;
+}
+
+.admin-order-detail h1 {
+    margin-bottom: 25px;
+}
+
+.admin-order-detail h2 {
+    margin: 30px 0 15px;
+}
+
+/* ===== INFO BOX ===== */
+.order-info {
+    background: #ffffff;
+    padding: 20px 24px;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    margin-bottom: 30px;
+}
+
+.order-info p {
+    margin: 8px 0;
+    font-size: 15px;
+}
+
+/* ===== STATUS ===== */
+.order-status {
+    font-weight: 600;
+}
+
+/* ===== TABLE ===== */
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 14px 16px;
+    text-align: left;
+}
+
+.admin-table thead {
+    background: #f5f5f5;
+}
+
+.admin-table tr:not(:last-child) td {
+    border-bottom: 1px solid #eee;
+}
+
+/* ===== ACTIONS ===== */
+.order-actions {
+    margin-top: 30px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+    .admin-order-detail {
+        margin: 30px 16px;
+    }
+
+    .order-actions {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+
+/* ===== ADMIN PIZZA LIST ===== */
+
+.admin-back {
+    margin-bottom: 20px;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+
+
+
+
+.btn-danger {
+    padding: 6px 14px;
+    background: #b00020;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-danger:hover {
+    background: #8e0018;
+}
+
+
+/* ===== TABLE ===== */
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 14px 16px;
+    text-align: left;
+}
+
+.admin-table thead {
+    background: #f5f5f5;
+}
+
+.admin-table tr:not(:last-child) td {
+    border-bottom: 1px solid #eee;
+}
+
+/* ===== STATUS ===== */
+.status {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.status.active {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.status.inactive {
+    background: #fdecea;
+    color: #b00020;
+}
+
+/* ===== ACTIONS ===== */
+.actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.inline-form {
+    display: inline;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+    .admin-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .actions {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+
+/* ===== ADMIN PIZZA FORM ===== */
+.admin-pizza-form {
+    max-width: 900px;
+    margin: 40px auto;
+}
+
+.admin-pizza-form h1 {
+    margin-bottom: 25px;
+}
+
+/* ===== FORM CARD ===== */
+.form-card {
+    background: #ffffff;
+    padding: 30px 36px;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* ===== FORM GROUP ===== */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+/* ===== IMAGE PREVIEW ===== */
+.image-preview {
+    margin: 15px 0 25px;
+}
+
+.image-preview img {
+    max-width: 220px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+/* ===== FORM SECTION ===== */
+.form-section {
+    margin-top: 30px;
+}
+
+.form-section h3 {
+    margin-bottom: 15px;
+}
+
+/* ===== CHECKBOX GRID ===== */
+.checkbox-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 10px;
+}
+
+.checkbox-grid label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+/* ===== ACTIONS ===== */
+.form-actions {
+    display: flex;
+    gap: 16px;
+    margin-top: 30px;
+}
+
+
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+    .admin-pizza-form {
+        margin: 30px 16px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+
+
+
+/* ===== ADMIN INGREDIENTS ===== */
+
+.admin-ingredients-page {
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0 30px;
+}
+
+.section-spacing {
+    margin-top: 40px;
+}
+
+
+
+.btn-danger {
+    padding: 6px 14px;
+    background: #b00020;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-danger:hover {
+    background: #8e0018;
+}
+
+
+
+/* ===== TABLE ===== */
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 14px 16px;
+    text-align: left;
+}
+
+.admin-table thead {
+    background: #f5f5f5;
+}
+
+.admin-table tr:not(:last-child) td {
+    border-bottom: 1px solid #eee;
+}
+
+/* ===== STATUS ===== */
+.status {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.status.active {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.status.inactive {
+    background: #fdecea;
+    color: #b00020;
+}
+
+/* ===== ACTIONS ===== */
+.actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.inline-form {
+    display: inline;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+    .admin-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .actions {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* ===== ADMIN INGREDIENT FORM ===== */
+
+.admin-ingredient-form {
+    max-width: 800px;
+    margin: 40px auto;
+}
+
+.admin-ingredient-form h1 {
+    margin-bottom: 25px;
+}
+
+/* ===== FORM CARD ===== */
+.form-card {
+    background: #ffffff;
+    padding: 30px 36px;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* ===== FORM GROUP ===== */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.form-group input {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+/* ===== SINGLE CHECKBOX ===== */
+.checkbox-single {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ===== DIVIDER ===== */
+.divider {
+    margin: 24px 0;
+    border: none;
+    height: 1px;
+    background: #e0e0e0;
+}
+
+/* ===== SECTION ===== */
+.form-section {
+    margin-top: 20px;
+}
+
+.form-section h3 {
+    margin-bottom: 15px;
+}
+
+/* ===== CHECKBOX GRID ===== */
+.checkbox-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 10px;
+}
+
+.checkbox-grid label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+/* ===== TEXT ===== */
+.muted-text {
+    color: #666;
+    font-style: italic;
+}
+
+/* ===== ACTIONS ===== */
+.form-actions {
+    display: flex;
+    gap: 16px;
+    margin-top: 30px;
+}
+
+
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+    .admin-ingredient-form {
+        margin: 30px 16px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+
+/* ===== ADMIN TAGS ===== */
+
+.admin-tags-page {
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+/* ===== HEADER ===== */
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0 30px;
+}
+
+/* ===== ALERTS ===== */
+.alert {
+    padding: 14px 18px;
+    border-radius: 10px;
+    margin: 15px 0;
+    font-weight: 500;
+}
+
+.alert-error {
+    background: #fdecea;
+    color: #b00020;
+}
+
+.alert-success {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+
+
+
+.btn-danger {
+    padding: 6px 14px;
+    background: #b00020;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-danger:hover {
+    background: #8e0018;
+}
+
+
+
+.btn-delete {
+    padding: 6px 14px;
+    background: #424242;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-delete:hover {
+    background: #212121;
+}
+
+.btn-link {
+    color: #e53935;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.btn-link:hover {
+    text-decoration: underline;
+}
+
+/* ===== TABLE ===== */
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 14px 16px;
+    text-align: left;
+}
+
+.admin-table thead {
+    background: #f5f5f5;
+}
+
+.admin-table tr:not(:last-child) td {
+    border-bottom: 1px solid #eee;
+}
+
+/* ===== STATUS ===== */
+.status {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.status.active {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.status.inactive {
+    background: #fdecea;
+    color: #b00020;
+}
+
+/* ===== ACTIONS ===== */
+.actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.inline-form {
+    display: inline;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+    .admin-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .actions {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+
+
+
+/* ===== ADMIN TAG FORM ===== */
+
+.admin-tag-form {
+    max-width: 600px;
+    margin: 40px auto;
+}
+
+.admin-tag-form h1 {
+    margin-bottom: 25px;
+}
+
+/* ===== FORM CARD ===== */
+.form-card {
+    background: #ffffff;
+    padding: 30px 36px;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* ===== FORM GROUP ===== */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.form-group input[type="text"] {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+/* ===== CHECKBOX ===== */
+.checkbox-single {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ===== ACTIONS ===== */
+.form-actions {
+    display: flex;
+    gap: 16px;
+    margin-top: 30px;
+}
+
+
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+    .admin-tag-form {
+        margin: 30px 16px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+
+/* ===== ADMIN TAG ASSIGN ===== */
+
+.admin-tag-assign {
+    max-width: 800px;
+    margin: 40px auto;
+}
+
+.admin-tag-assign h2 {
+    margin-bottom: 25px;
+}
+
+/* ===== FORM CARD ===== */
+.form-card {
+    background: #ffffff;
+    padding: 30px 36px;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* ===== TABLE ===== */
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 14px 16px;
+    text-align: left;
+}
+
+.admin-table thead {
+    background: #f5f5f5;
+}
+
+.admin-table tr:not(:last-child) td {
+    border-bottom: 1px solid #eee;
+}
+
+/* ===== ACTIONS ===== */
+.form-actions {
+    display: flex;
+    gap: 16px;
+    margin-top: 30px;
+}
+
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+    .admin-tag-assign {
+        margin: 30px 16px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+.admin-pizza-page {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 16px; /* aby to na menších šírkach nelepilo na okraj */
+}
+
+
+/* ===== ADMIN PAGE WRAPPER (GLOBAL) ===== */
+.admin-page {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 16px;
+}
+
+/* ===== ADMIN HEADER (GLOBAL) ===== */
+.admin-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+/* nikdy neroztiahnuť tlačidlo */
+.admin-header .btn-primary {
+    flex: 0 0 auto;
+    width: auto;
+    display: inline-flex;
+}
+
+/* ===== USER AVATAR (ADMIN TABLE) ===== */
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+}
+
+.user-avatar {
+    border: 1px solid #e0e0e0;
+}

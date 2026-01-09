@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.thymeleaf.org"
+      layout:decorate="~{layout}">
+
+<section layout:fragment="content">
+
+    <div class="admin-orders-page">
+
+        <a th:href="@{/admin}" class="back-link">
+            ← Späť na administráciu
+        </a>
+
+        <h1>Objednávky</h1>
+
+        <div class="orders-layout">
+
+            <!-- ================= FILTER (SIDEBAR) ================= -->
+            <aside class="orders-filter">
+
+                <form method="get" th:action="@{/admin/orders}">
+                    <h3>Filter</h3>
+
+                    <div class="filter-row">
+                        <label>Zákazník</label>
+                        <select name="userId">
+                            <option value="">-- všetci --</option>
+                            <option th:each="u : ${users}"
+                                    th:value="${u.id}"
+                                    th:text="${u.email}"
+                                    th:selected="${u.id == selectedUserId}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="filter-row">
+                        <label>Stav</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="statuses" value="pending"
+                                          th:checked="${selectedStatuses != null and selectedStatuses.contains('pending')}"> Čaká</label>
+                            <label><input type="checkbox" name="statuses" value="preparing"
+                                          th:checked="${selectedStatuses != null and selectedStatuses.contains('preparing')}"> Pripravuje sa</label>
+                            <label><input type="checkbox" name="statuses" value="ready"
+                                          th:checked="${selectedStatuses != null and selectedStatuses.contains('ready')}"> Pripravená</label>
+                            <label><input type="checkbox" name="statuses" value="delivering"
+                                          th:checked="${selectedStatuses != null and selectedStatuses.contains('delivering')}"> Doručuje sa</label>
+                            <label><input type="checkbox" name="statuses" value="delivered"
+                                          th:checked="${selectedStatuses != null and selectedStatuses.contains('delivered')}"> Doručená</label>
+                        </div>
+                    </div>
+
+                    <div class="filter-row">
+                        <label>Cena</label>
+                        <input type="number" step="0.01" name="priceFrom" th:value="${priceFrom}" placeholder="od">
+                        <input type="number" step="0.01" name="priceTo" th:value="${priceTo}" placeholder="do">
+                    </div>
+
+                    <div class="filter-row">
+                        <label>Dátum</label>
+                        <input type="date" name="dateFrom" th:value="${dateFrom}">
+                        <input type="date" name="dateTo" th:value="${dateTo}">
+                    </div>
+
+                    <div class="filter-actions">
+                        <button type="submit" class="btn-primary">Filtrovať</button>
+                        <a th:href="@{/admin/orders}" class="btn-link">Zrušiť filter</a>
+                    </div>
+                </form>
+
+            </aside>
+
+            <!-- ================= OBSAH ================= -->
+            <section class="orders-content">
+
+                <table class="admin-table">
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Zákazník</th>
+                        <th>Stav</th>
+                        <th>Cena</th>
+                        <th>Dátum</th>
+                        <th></th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr th:each="o : ${orders}"
+                        th:class="
+                            ${o.status == 'pending' ? 'row-pending' :
+                              o.status == 'preparing' ? 'row-preparing' :
+                              o.status == 'ready' ? 'row-ready' :
+                              o.status == 'delivering' ? 'row-delivering' :
+                              'row-delivered'}">
+
+
+                    <td th:text="${o.id}"></td>
+                        <td th:text="${o.user.email}"></td>
+                        <td>
+                            <span class="status"
+                                  th:classappend="' status-' + ${o.status}"
+                                  th:text="
+                                    ${o.status == 'pending' ? 'Čaká' :
+                                      o.status == 'preparing' ? 'Pripravuje sa' :
+                                      o.status == 'ready' ? 'Pripravená' :
+                                      o.status == 'delivering' ? 'Doručuje sa' :
+                                      'Doručená'}">
+                            </span>
+                        </td>
+                        <td th:text="${o.totalPrice} + ' €'"></td>
+                        <td th:text="${#temporals.format(o.createdAt,'dd.MM.yyyy HH:mm')}"></td>
+                        <td>
+                            <a th:href="@{/admin/orders/{id}(id=${o.id})}" class="btn-link">
+                                Detail
+                            </a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+
+                <!-- STRÁNKOVANIE -->
+                <div class="pagination" th:if="${totalPages > 1}">
+
+                    <a th:if="${currentPage > 0}"
+                       th:href="@{/admin/orders(
+                            page=${currentPage - 1},
+                            userId=${selectedUserId},
+                            statuses=${selectedStatuses},
+                            priceFrom=${priceFrom},
+                            priceTo=${priceTo},
+                            dateFrom=${dateFrom},
+                            dateTo=${dateTo})}">
+                        ← Predchádzajúca
+                    </a>
+
+                    <a th:each="i : ${#numbers.sequence(0, totalPages - 1)}"
+                       th:href="@{/admin/orders(
+                            page=${i},
+                            userId=${selectedUserId},
+                            statuses=${selectedStatuses},
+                            priceFrom=${priceFrom},
+                            priceTo=${priceTo},
+                            dateFrom=${dateFrom},
+                            dateTo=${dateTo})}"
+                       th:text="${i + 1}"
+                       th:classappend="${i == currentPage} ? 'active'">
+                    </a>
+
+                    <a th:if="${currentPage + 1 < totalPages}"
+                       th:href="@{/admin/orders(
+                            page=${currentPage + 1},
+                            userId=${selectedUserId},
+                            statuses=${selectedStatuses},
+                            priceFrom=${priceFrom},
+                            priceTo=${priceTo},
+                            dateFrom=${dateFrom},
+                            dateTo=${dateTo})}">
+                        Nasledujúca →
+                    </a>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </div>
+
+</section>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="sk"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<head>
+    <title>Registrácia</title>
+</head>
+
+
+<body>
+<div layout:fragment="content">
+
+    <div class="content-wrapper">
+        <div class="login-content-wrapper">
+
+            <form th:action="@{/auth/register}"
+                  th:object="${user}"
+                  method="post"
+                  class="login-form">
+
+                <h2 class="text-center">Registrácia</h2>
+
+                <!-- chyba registrácie -->
+                <div th:if="${#fields.hasErrors()}">
+                    <div class="alert alert-danger">
+                        Registrácia zlyhala. Skontrolujte zadané údaje.
+                    </div>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label for="firstName">Krstné meno</label>
+                    <input type="text"
+                           th:field="*{firstName}"
+                           class="form-control"
+                           id="firstName"
+                           placeholder="Zadajte krstné meno"
+                           required>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label for="lastName">Priezvisko</label>
+                    <input type="text"
+                           th:field="*{lastName}"
+                           class="form-control"
+                           id="lastName"
+                           placeholder="Zadajte priezvisko"
+                           required>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label for="email">Email</label>
+                    <input type="email"
+                           th:field="*{email}"
+                           class="form-control"
+                           id="email"
+                           placeholder="Zadajte email"
+                           required>
+
+                    <div class="text-danger"
+                         th:if="${#fields.hasErrors('email')}"
+                         th:errors="*{email}">
+                    </div>
+                </div>
+
+                <!-- TELEFÓN -->
+                <div class="form-group mb-3">
+                    <label for="phone">Telefónne číslo</label>
+                    <input type="text"
+                           th:field="*{phone}"
+                           class="form-control"
+                           id="phone"
+                           placeholder="+4219xxxxxxxx"
+                           required>
+
+                    <div class="text-danger"
+                         th:if="${#fields.hasErrors('phone')}"
+                         th:errors="*{phone}">
+                    </div>
+                </div>
+
+
+                <!-- ADRESA -->
+                <div class="form-group mb-3">
+                    <label for="address">Adresa doručenia</label>
+                    <input type="text"
+                           th:field="*{address}"
+                           class="form-control"
+                           id="address"
+                           placeholder="Ulica, číslo, mesto"
+                           required>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label for="password">Heslo</label>
+                    <input type="password"
+                           th:field="*{password}"
+                           class="form-control"
+                           id="password"
+                           placeholder="Zadajte heslo"
+                           required>
+
+                    <div class="text-danger"
+                         th:if="${#fields.hasErrors('password')}"
+                         th:errors="*{password}">
+                    </div>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label for="confirmPassword">Potvrdiť heslo</label>
+                    <input type="password"
+                           th:field="*{confirmPassword}"
+                           class="form-control"
+                           id="confirmPassword"
+                           placeholder="Zadajte heslo znovu"
+                           required>
+
+                    <div class="text-danger"
+                         th:if="${#fields.hasErrors('confirmPassword')}"
+                         th:errors="*{confirmPassword}">
+                    </div>
+                </div>
+
+
+                <button type="submit"
+                        class="btn btn-primary w-100">
+                    Registrovať
+                </button>
+
+                <div class="text-center mt-3">
+                    <a th:href="@{/auth/login}">
+                        Už máte účet? Prihláste sa
+                    </a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

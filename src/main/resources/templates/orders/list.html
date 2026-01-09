@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="sk"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<head>
+    <title>Moje objednávky</title>
+</head>
+
+<body>
+<div layout:fragment="content" class="orders-page">
+
+    <h1 class="orders-title">🧾 Moje objednávky</h1>
+
+    <!-- ŽIADNE OBJEDNÁVKY -->
+    <div th:if="${#lists.isEmpty(orders)}"
+         class="orders-empty">
+        <p>
+            V histórii objednávok sa zatiaľ nenachádzajú žiadne objednávky.
+        </p>
+    </div>
+
+    <!-- ZOZNAM OBJEDNÁVOK -->
+    <table th:unless="${#lists.isEmpty(orders)}"
+           class="orders-table">
+
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Stav</th>
+            <th>Dátum</th>
+            <th>Suma</th>
+            <th></th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="order : ${orders}"
+            class="orders-row">
+
+            <td class="order-id"
+                th:text="'#' + ${order.id}">
+            </td>
+
+            <td class="order-status">
+                <span th:switch="${order.status}">
+                    <span th:case="'pending'" class="status status-pending">Čaká na spracovanie</span>
+                    <span th:case="'preparing'" class="status status-preparing">Pripravuje sa</span>
+                    <span th:case="'ready'" class="status status-ready">Pripravená</span>
+                    <span th:case="'delivering'" class="status status-delivering">Doručuje sa</span>
+                    <span th:case="'delivered'" class="status status-delivered">Doručená</span>
+                </span>
+            </td>
+
+            <td class="order-date"
+                th:text="${#temporals.format(order.createdAt, 'dd.MM.yyyy HH:mm')}">
+            </td>
+
+            <td class="order-price"
+                th:text="${order.totalPrice} + ' €'">
+            </td>
+
+            <td class="order-action">
+                <a th:href="@{/orders/{id}(id=${order.id})}"
+                   class="order-detail-link">
+                    Zobraziť →
+                </a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <p class="orders-back">
+        <a th:href="@{/pizza}">
+            ← Späť na ponuku
+        </a>
+    </p>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.w3.org/1999/xhtml"
+      layout:decorate="~{layout}">
+
+<section layout:fragment="content">
+
+    <div class="admin-order-detail">
+
+        <h1>Detail objednávky #<span th:text="${order.id}"></span></h1>
+
+        <div class="order-info">
+
+            <p>
+                <strong>Zákazník:</strong>
+                <span th:text="${order.user.email}"></span>
+            </p>
+
+            <p>
+                <strong>Stav:</strong>
+                <span class="order-status"
+                      th:text="
+                        ${order.status == 'pending' ? 'Čaká na spracovanie' :
+                          order.status == 'preparing' ? 'Pripravuje sa' :
+                          order.status == 'ready' ? 'Pripravená' :
+                          order.status == 'delivering' ? 'Doručuje sa' :
+                          'Doručená'}">
+                </span>
+            </p>
+
+            <p>
+                <strong>Cena:</strong>
+                <span th:text="${order.totalPrice} + ' €'"></span>
+            </p>
+
+        </div>
+
+        <h2>Položky objednávky</h2>
+
+        <div class="table-wrapper">
+            <table class="admin-table">
+
+                <thead>
+                <tr>
+                    <th>Pizza</th>
+                    <th>Veľkosť</th>
+                    <th>Cena / ks</th>
+                    <th>Množstvo</th>
+                    <th>Spolu</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="item : ${order.items}">
+                    <td th:text="${item.pizzaName}"></td>
+                    <td th:text="${item.sizeName}"></td>
+                    <td th:text="${item.unitPrice} + ' €'"></td>
+                    <td th:text="${item.quantity}"></td>
+                    <td th:text="${item.unitPrice * item.quantity} + ' €'"></td>
+                </tr>
+                </tbody>
+
+            </table>
+        </div>
+
+        <div class="order-actions">
+
+            <a th:if="${order.status == 'pending'}"
+               th:href="@{/orders/{id}/edit(id=${order.id})}"
+               class="btn-primary">
+                Upraviť objednávku
+            </a>
+
+            <a th:href="@{/admin/orders}"
+               class="btn-link">
+                ← Späť na objednávky
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+</html>

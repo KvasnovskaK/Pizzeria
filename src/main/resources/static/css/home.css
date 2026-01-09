@@ -1,0 +1,110 @@
+/* HERO */
+.hero {
+    background: linear-gradient(
+            rgba(0,0,0,0.6),
+            rgba(0,0,0,0.6)
+    ),
+    url("/images/pizza-hero.jpg") center/cover no-repeat;
+
+    color: white;
+    padding: 100px 20px;
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+/* BUTTONS */
+.btn-primary,
+.btn-secondary {
+    display: inline-block;
+    padding: 14px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn-primary {
+    background: #e53935;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #c62828;
+}
+
+.btn-secondary {
+    background: #fff;
+    color: #e53935;
+    border: 2px solid #e53935;
+}
+
+.btn-secondary:hover {
+    background: #e53935;
+    color: white;
+}
+
+/* FEATURES */
+.features {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.features h2 {
+    margin-bottom: 40px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.feature {
+    background: #f9f9f9;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+/* STEPS */
+.steps {
+    background: #fafafa;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.steps-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.step {
+    background: white;
+    padding: 20px 30px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+/* CTA */
+.cta {
+    background: #e53935;
+    color: white;
+    padding: 60px 20px;
+    text-align: center;
+}

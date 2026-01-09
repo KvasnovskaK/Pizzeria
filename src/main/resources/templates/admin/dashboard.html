@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<head>
+    <title>Admin dashboard</title>
+</head>
+
+<section layout:fragment="content">
+
+    <div class="admin-dashboard">
+
+        <h1>Administrácia</h1>
+        <p class="admin-subtitle">
+            Správa obsahu a používateľov systému
+        </p>
+
+        <div class="admin-actions-grid">
+
+            <a th:href="@{/admin/users}" class="admin-action-card">
+                👤
+                <span>Používatelia</span>
+            </a>
+
+            <a th:href="@{/admin/pizza}" class="admin-action-card">
+                🍕
+                <span>Pizze</span>
+            </a>
+
+            <a th:href="@{/admin/ingredients}" class="admin-action-card">
+                🧀
+                <span>Ingrediencie</span>
+            </a>
+
+            <a th:href="@{/admin/tags}" class="admin-action-card">
+                🏷
+                <span>Tagy</span>
+            </a>
+
+            <a th:href="@{/admin/orders}" class="admin-action-card">
+                📦
+                <span>Objednávky</span>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+</html>

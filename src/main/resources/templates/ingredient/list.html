@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html
+        xmlns:th="http://www.thymeleaf.org"
+        xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+        layout:decorate="~{layout}">
+
+<section layout:fragment="content">
+
+    <div class="admin-page">
+
+        <a th:href="@{/admin}" class="back-link">
+            ← Späť na administráciu
+        </a>
+
+        <div class="admin-header">
+            <h1>Ingrediencie</h1>
+
+            <a th:href="@{/admin/ingredients/new}" class="btn-primary">
+                + Nová ingrediencia
+            </a>
+        </div>
+
+        <!-- ===== AKTÍVNE INGREDIENCIE ===== -->
+        <div th:if="${not #lists.isEmpty(activeIngredients)}">
+
+            <h2>Aktívne ingrediencie</h2>
+
+            <div class="table-wrapper">
+                <table class="admin-table">
+
+                    <thead>
+                    <tr>
+                        <th>Názov</th>
+                        <th>Vegánska</th>
+                        <th>Aktívna</th>
+                        <th>Akcie</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr th:each="i : ${activeIngredients}">
+                        <td th:text="${i.name}"></td>
+                        <td th:text="${i.vegan ? 'áno' : 'nie'}"></td>
+                        <td>
+                            <span class="status active">áno</span>
+                        </td>
+                        <td class="actions">
+
+                            <a th:href="@{/admin/ingredients/edit/{id}(id=${i.id})}"
+                               class="btn-secondary">
+                                Upraviť
+                            </a>
+
+                            <form th:action="@{/admin/ingredients/deactivate/{id}(id=${i.id})}"
+                                  method="post"
+                                  class="inline-form"
+                                  onsubmit="return confirm('Naozaj chcete ingredienciu deaktivovať?');">
+
+                                <input type="hidden"
+                                       th:name="${_csrf.parameterName}"
+                                       th:value="${_csrf.token}" />
+
+                                <button type="submit" class="btn-danger">
+                                    Deaktivovať
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== NEAKTÍVNE INGREDIENCIE ===== -->
+        <div th:if="${not #lists.isEmpty(inactiveIngredients)}">
+
+            <h2 class="section-spacing">Neaktívne ingrediencie</h2>
+
+            <div class="table-wrapper">
+                <table class="admin-table">
+
+                    <thead>
+                    <tr>
+                        <th>Názov</th>
+                        <th>Vegánska</th>
+                        <th>Aktívna</th>
+                        <th>Akcie</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr th:each="i : ${inactiveIngredients}">
+                        <td th:text="${i.name}"></td>
+                        <td th:text="${i.vegan ? 'áno' : 'nie'}"></td>
+                        <td>
+                            <span class="status inactive">nie</span>
+                        </td>
+                        <td class="actions">
+
+                            <form th:action="@{/admin/ingredients/activate/{id}(id=${i.id})}"
+                                  method="post"
+                                  class="inline-form">
+
+                                <input type="hidden"
+                                       th:name="${_csrf.parameterName}"
+                                       th:value="${_csrf.token}" />
+
+                                <button type="submit" class="btn-success">
+                                    Aktivovať
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+</html>

@@ -1,0 +1,83 @@
+<header th:fragment="header"
+        xmlns:th="http://www.thymeleaf.org"
+        xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+    <nav class="main-header">
+
+        <!-- LOGO + NAV -->
+        <div class="nav-left">
+            <a th:href="@{/}" class="logo">
+                🍕 Pizzéria
+            </a>
+
+            <a th:href="@{/pizza}" class="nav-link">
+                Ponuka
+            </a>
+        </div>
+
+        <!-- USER / ACTIONS -->
+        <div class="nav-right">
+
+            <!-- NEPRIHLÁSENÝ -->
+            <span sec:authorize="isAnonymous()">
+                <a th:href="@{/auth/login}" class="nav-link">
+                    Prihlásenie
+                </a>
+            </span>
+
+            <!-- PRIHLÁSENÝ -->
+            <span sec:authorize="isAuthenticated()" class="user-area">
+
+                <!-- ADMIN -->
+                <a sec:authorize="hasRole('ADMIN')"
+                   th:href="@{/admin}"
+                   class="nav-link user-name">
+                    👤 <span sec:authentication="name"></span>
+                </a>
+
+                <!-- OSTATNÍ -->
+                <a sec:authorize="!hasRole('ADMIN')"
+                   th:href="@{/account}"
+                   class="nav-link user-name">
+                    👤 <span sec:authentication="name"></span>
+                </a>
+
+                <!-- CUSTOMER -->
+                <span sec:authorize="hasRole('CUSTOMER')">
+                    <a th:href="@{/orders}" class="nav-link">Moje objednávky</a>
+                    <a th:href="@{/cart}" class="nav-link">🛒 Košík</a>
+                </span>
+
+                <!-- COOK -->
+                <span sec:authorize="hasRole('COOK')">
+                    <a th:href="@{/cook/orders}" class="nav-link badge-link">
+                        Objednávky
+                        <span th:if="${pendingOrdersCount > 0}"
+                              class="badge"
+                              th:text="${pendingOrdersCount}">
+                        </span>
+                    </a>
+                </span>
+
+                <!-- COURIER -->
+                <span sec:authorize="hasRole('COURIER')">
+                    <a th:href="@{/courier/orders}" class="nav-link badge-link">
+                        Rozvoz
+                        <span th:if="${readyOrdersCount > 0}"
+                              class="badge"
+                              th:text="${readyOrdersCount}">
+                        </span>
+                    </a>
+                </span>
+
+                <!-- LOGOUT -->
+                <form th:action="@{/logout}" method="post" class="logout-form">
+                    <button type="submit">Odhlásiť</button>
+                </form>
+
+            </span>
+
+        </div>
+    </nav>
+
+</header>

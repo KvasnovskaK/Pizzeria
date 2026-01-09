@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="sk"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      layout:decorate="~{layout}">
+
+<head>
+    <title th:text="${pizza.name}">Detail pizze</title>
+    <link rel="stylesheet" th:href="@{/css/pizza-detail.css}">
+</head>
+
+<body>
+<div layout:fragment="content" class="pizza-detail-page">
+
+    <h1 class="pizza-title"
+        th:text="${pizza.name}">
+        Názov pizze
+    </h1>
+
+    <p class="pizza-description"
+       th:text="${pizza.description}">
+        Popis pizze
+    </p>
+
+    <!-- TAGY -->
+    <div th:if="${pizza.tags != null and !#lists.isEmpty(pizza.tags)}"
+         class="pizza-tags">
+        <strong>Tagy:</strong>
+        <span th:each="tag, iter : ${pizza.tags}"
+              class="pizza-tag">
+            <span th:text="${tag.name}">Tag</span>
+            <span th:if="${!iter.last}">, </span>
+        </span>
+    </div>
+
+    <!-- OBRÁZOK -->
+    <div class="pizza-image-wrapper">
+        <img th:if="${pizza.imageUrl != null and !#strings.isEmpty(pizza.imageUrl)}"
+             th:src="@{/images/pizza/{img}(img=${pizza.imageUrl})}"
+             alt="Pizza"
+             class="pizza-image"/>
+    </div>
+
+    <!-- INGREDIENCIE -->
+    <div th:if="${pizza.ingredients != null}"
+         class="pizza-ingredients">
+        <h3>Ingrediencie</h3>
+        <ul class="ingredients-list">
+            <li th:each="ing : ${pizza.ingredients}"
+                th:text="${ing.name}"
+                th:classappend="${!ing.active} ? 'inactive-ingredient'">
+                Ingrediencia
+            </li>
+        </ul>
+    </div>
+
+    <!-- ================= CUSTOMER ================= -->
+    <div sec:authorize="hasRole('CUSTOMER')"
+         th:if="${pizza.orderable}"
+         class="pizza-order-section">
+
+
+    <form th:action="@{/cart/add}"
+              method="post"
+              class="add-to-cart-form">
+
+            <input type="hidden"
+                   name="pizzaId"
+                   th:value="${pizza.id}"/>
+
+            <h3>Veľkosť</h3>
+
+            <div class="pizza-sizes">
+                <label th:each="size : ${pizza.sizes}"
+                       class="pizza-size-option">
+
+                    <input type="radio"
+                           name="sizeName"
+                           th:value="${size.sizeName}"
+                           required/>
+
+                    <strong th:text="${size.sizeName}">M</strong>
+                    <span>
+            (
+            <span th:text="${size.diameterCm}">32</span> cm,
+            <span th:text="${#numbers.formatDecimal(size.price, 1, 2)}">8.90</span> €
+            )
+        </span>
+
+                </label>
+            </div>
+
+
+            <button type="submit"
+                    class="btn-primary">
+                Pridať do košíka
+            </button>
+        </form>
+
+    </div>
+
+
+
+    <div sec:authorize="hasRole('CUSTOMER')"
+         th:if="${!pizza.orderable}"
+         class="pizza-info-note warning">
+        Táto pizza momentálne nie je dostupná – niektoré ingrediencie sú vypredané.
+    </div>
+
+
+    <!-- ================= OSTATNÍ ================= -->
+    <div sec:authorize="isAuthenticated() and !hasRole('CUSTOMER')"
+         class="pizza-info-note">
+        Pre vytvorenie objednávky sa prihlás do svojho zákazníckeho účtu.
+    </div>
+
+    <!-- NEPRIHLÁSENÝ -->
+    <p sec:authorize="isAnonymous()"
+       class="pizza-info-note">
+        Pre objednanie sa musíte
+        <a th:href="@{/auth/login}">prihlásiť</a>.
+    </p>
+
+    <p class="pizza-back">
+        <a th:href="@{/pizza}">
+            ← Späť na ponuku
+        </a>
+    </p>
+
+</div>
+</body>
+</html>

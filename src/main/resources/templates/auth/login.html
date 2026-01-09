@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="sk"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<head>
+    <title>Prihlásenie</title>
+</head>
+
+<body>
+<div layout:fragment="content">
+
+    <div class="content-wrapper">
+        <div class="login-content-wrapper">
+
+            <form th:action="@{/log-in}"
+                  method="post"
+                  class="login-form">
+
+                <h2 class="text-center">Prihlásenie</h2>
+
+                <!-- chyba pri prihlásení -->
+                <div th:if="${param.error}">
+                    <div class="alert alert-danger">
+                        Zadaný email alebo heslo nie sú správne.
+                    </div>
+                </div>
+
+                <!-- úspešné odhlásenie -->
+                <div th:if="${param.logout}">
+                    <div class="alert alert-success">
+                        Boli ste úspešne odhlásený.
+                    </div>
+                </div>
+
+                <!-- úspešná registrácia -->
+                <div th:if="${param.register}">
+                    <div class="alert alert-success">
+                        Boli ste úspešne zaregistrovaný. Prihláste sa prosím.
+                    </div>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label for="username">Email</label>
+                    <input type="email"
+                           class="form-control"
+                           id="username"
+                           name="username"
+                           placeholder="Váš email"
+                           required>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label for="password">Heslo</label>
+                    <input type="password"
+                           class="form-control"
+                           id="password"
+                           name="password"
+                           placeholder="Vaše heslo"
+                           required>
+                </div>
+
+                <button type="submit"
+                        class="btn btn-primary w-100">
+                    Prihlásiť sa
+                </button>
+
+                <div class="text-center mt-3">
+                    <a th:href="@{/auth/register}">
+                        Nemáte účet? Zaregistrujte sa
+                    </a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

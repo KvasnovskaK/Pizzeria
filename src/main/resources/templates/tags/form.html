@@ -1,0 +1,30 @@
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" xmlns:th="http://www.w3.org/1999/xhtml"
+      layout:decorate="~{layout}">
+<section layout:fragment="content">
+
+    <h1>Tag</h1>
+
+    <form th:action="@{/admin/tags/save}"
+          th:object="${tag}"
+          method="post">
+
+        <label>Názov</label>
+        <input type="text" th:field="*{name}" required/>
+
+        <label>Aktívny</label>
+        <input type="checkbox" th:field="*{active}" checked/>
+
+        <button type="submit">Uložiť</button>
+
+        <!-- Zrušiť -->
+        <a th:href="@{/admin/tags}">
+            <button type="button">Zrušiť</button>
+        </a>
+
+    </form>
+
+
+
+
+</section>
+</html>

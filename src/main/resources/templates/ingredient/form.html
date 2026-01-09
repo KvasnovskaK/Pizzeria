@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html
+        xmlns:th="http://www.thymeleaf.org"
+        xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+        layout:decorate="~{layout}">
+
+<section layout:fragment="content">
+
+    <div class="admin-ingredient-form">
+
+        <h1 th:text="${ingredient.id == null ? 'Nová ingrediencia' : 'Upraviť ingredienciu'}">
+            Ingrediencia
+        </h1>
+
+        <form th:object="${ingredient}"
+              method="post"
+              th:action="${ingredient.id == null}
+                    ? @{/admin/ingredients/create}
+                    : @{/admin/ingredients/update/{id}(id=${ingredient.id})}"
+              class="form-card">
+
+            <!-- CSRF -->
+            <input type="hidden"
+                   th:name="${_csrf.parameterName}"
+                   th:value="${_csrf.token}" />
+
+            <!-- ID (pri edite) -->
+            <input type="hidden" th:field="*{id}"/>
+
+            <!-- NÁZOV -->
+            <div class="form-group">
+                <label for="name">Názov</label>
+                <input id="name" type="text" th:field="*{name}" required>
+            </div>
+
+            <!-- ALERGÉNY -->
+            <div class="form-group">
+                <label for="allergenInfo">Alergény</label>
+                <input id="allergenInfo" type="text" th:field="*{allergenInfo}">
+            </div>
+
+            <!-- VEGÁNSKA -->
+            <div class="form-group checkbox-single">
+                <label>
+                    <input type="checkbox" th:field="*{vegan}">
+                    Vegánska 🌱
+                </label>
+            </div>
+
+            <hr class="divider">
+
+            <!-- PIZZE -->
+            <div class="form-section">
+                <h3>Priradiť k pizzám</h3>
+
+                <div th:if="${#lists.isEmpty(pizzas)}" class="muted-text">
+                    Nie sú dostupné žiadne aktívne pizze.
+                </div>
+
+                <div th:unless="${#lists.isEmpty(pizzas)}" class="checkbox-grid">
+                    <label th:each="p : ${pizzas}">
+                        <input type="checkbox"
+                               name="pizzaIds"
+                               th:value="${p.id}"
+                               th:checked="${selectedPizzaIds != null and selectedPizzaIds.contains(p.id)}">
+                        <span th:text="${p.name}">Pizza</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- AKCIE -->
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">
+                    Uložiť
+                </button>
+
+                <a th:href="@{/admin/ingredients}" class="btn-secondary">
+                    Späť
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="sk"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      layout:decorate="~{layout}">
+
+<head>
+    <title>Detail objednávky</title>
+</head>
+
+<body>
+<div layout:fragment="content" class="order-detail-page">
+
+    <h1 class="order-detail-title">
+        Detail objednávky #<span th:text="${order.id}"></span>
+    </h1>
+
+    <div class="order-detail-meta">
+        <p>
+            Stav:
+            <strong>
+                <span class="order-status"
+                      th:switch="${order.status}">
+                    <span th:case="'pending'" class="status status-pending">Čaká na spracovanie</span>
+                    <span th:case="'preparing'" class="status status-preparing">Pripravuje sa</span>
+                    <span th:case="'ready'" class="status status-ready">Pripravená</span>
+                    <span th:case="'delivering'" class="status status-delivering">Doručuje sa</span>
+                    <span th:case="'delivered'" class="status status-delivered">Doručená</span>
+                </span>
+            </strong>
+        </p>
+
+        <p>
+            Dátum:
+            <span class="order-date"
+                  th:text="${#temporals.format(order.createdAt, 'dd.MM.yyyy HH:mm')}">
+            </span>
+        </p>
+    </div>
+
+    <table class="order-items-table">
+        <thead>
+        <tr>
+            <th>Pizza</th>
+            <th>Veľkosť</th>
+            <th>Cena / ks</th>
+            <th>Množstvo</th>
+            <th>Spolu</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="item : ${order.items}" class="order-item-row">
+            <td th:text="${item.pizzaName}"></td>
+            <td th:text="${item.sizeName}"></td>
+            <td th:text="${item.unitPrice} + ' €'"></td>
+            <td th:text="${item.quantity}"></td>
+            <td th:text="${item.unitPrice * item.quantity} + ' €'"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div class="order-total">
+        <strong>Celková suma:</strong>
+        <span th:text="${order.totalPrice} + ' €'"></span>
+    </div>
+
+    <hr class="order-divider"/>
+
+    <!-- ================= ZÁKAZNÍK ================= -->
+    <div sec:authorize="hasRole('CUSTOMER') and !hasRole('ADMIN')"
+         class="order-actions">
+
+        <div th:if="${order.status == 'pending'}">
+            <a th:href="@{/orders/{id}/edit(id=${order.id})}"
+               class="btn-primary">
+                Upraviť objednávku
+            </a>
+        </div>
+
+        <a th:href="@{/orders}" class="btn-secondary">
+            ← Späť na moje objednávky
+        </a>
+
+    </div>
+
+    <!-- ================= KUCHÁR ================= -->
+    <div sec:authorize="hasRole('COOK')"
+         class="order-actions">
+
+        <a th:href="@{/cook/orders}" class="btn-secondary">
+            ← Späť na objednávky
+        </a>
+
+    </div>
+
+    <!-- ================= KURIÉR ================= -->
+    <div sec:authorize="hasRole('COURIER')"
+         class="order-actions courier-section">
+
+        <h3 class="delivery-title">📍 Adresa doručenia</h3>
+
+        <p th:if="${order.user != null}"
+           th:text="${order.user.address}"
+           class="delivery-address">
+        </p>
+
+        <a th:href="@{/courier/orders}" class="btn-secondary">
+            ← Späť na objednávky
+        </a>
+
+    </div>
+
+    <!-- ================= ADMIN ================= -->
+    <div sec:authorize="hasRole('ADMIN')"
+         class="order-actions">
+
+        <div th:if="${order.status == 'pending'}">
+            <a th:href="@{/orders/{id}/edit(id=${order.id})}"
+               class="btn-primary">
+                Upraviť objednávku
+            </a>
+        </div>
+
+        <a th:href="@{/admin/orders}" class="btn-secondary">
+            ← Späť na objednávky
+        </a>
+
+    </div>
+
+</div>
+</body>
+</html>

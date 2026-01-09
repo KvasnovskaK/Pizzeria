@@ -1,0 +1,104 @@
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.w3.org/1999/xhtml"
+      layout:decorate="~{layout}">
+
+<section layout:fragment="content">
+
+    <div class="admin-users-page">
+
+        <a th:href="@{/admin}" class="back-link">
+            ← Späť na administráciu
+        </a>
+
+        <h1>Používatelia</h1>
+
+        <div class="table-wrapper">
+
+            <table class="admin-table">
+
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Foto</th>
+                    <th>Email</th>
+                    <th>Meno</th>
+                    <th>Rola</th>
+                    <th>Zmeniť rolu</th>
+                    <th>Upraviť</th>
+                </tr>
+                </thead>
+
+
+                <tbody>
+                <tr th:each="u : ${users}">
+                    <td th:text="${u.id}"></td>
+
+                    <td>
+                        <img th:src="${#strings.isEmpty(u.profileImage)}
+                            ? @{/uploads/images/profile/default-avatar.png}
+                            : @{/uploads/images/profile/{img}(img=${u.profileImage})}"
+                             class="user-avatar"
+                             alt="Profilová fotka"/>
+
+
+
+                    </td>
+
+                    <td th:text="${u.email}"></td>
+                    <td th:text="${u.firstName + ' ' + u.lastName}"></td>
+
+                    <!-- aktuálna rola -->
+                    <td>
+                        <span th:each="r : ${u.roles}"
+                              th:text="
+                                ${r.name == 'ADMIN' ? 'Administrátor' :
+                                  r.name == 'COOK' ? 'Kuchár' :
+                                  r.name == 'COURIER' ? 'Kuriér' :
+                                  r.name == 'CUSTOMER' ? 'Zákazník' :
+                                  r.name}">
+                        </span>
+                    </td>
+
+                    <!-- zmena roly -->
+                    <td>
+                        <form th:action="@{/admin/users/{id}/role(id=${u.id})}"
+                              method="post"
+                              class="role-form">
+
+                            <select name="roleName">
+                                <option th:each="r : ${roles}"
+                                        th:value="${r.name}"
+                                        th:selected="${u.roles.contains(r)}"
+                                        th:text="
+                                          ${r.name == 'ADMIN' ? 'Administrátor' :
+                                            r.name == 'COOK' ? 'Kuchár' :
+                                            r.name == 'COURIER' ? 'Kuriér' :
+                                            r.name == 'CUSTOMER' ? 'Zákazník' :
+                                            r.name}">
+                                </option>
+                            </select>
+
+                            <button type="submit" class="btn-small">
+                                Uložiť
+                            </button>
+                        </form>
+                    </td>
+
+                    <!-- edit -->
+                    <td>
+                        <a th:href="@{/admin/users/{id}/edit(id=${u.id})}"
+                           class="btn-link">
+                            Upraviť
+                        </a>
+                    </td>
+                </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+</html>

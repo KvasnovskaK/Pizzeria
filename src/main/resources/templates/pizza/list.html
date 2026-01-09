@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="sk"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<head>
+    <title>Ponuka pizze</title>
+</head>
+
+<body>
+<div layout:fragment="content">
+
+    <h1 class="page-title">Ponuka pízz</h1>
+
+    <div class="pizza-layout">
+
+        <!-- SIDEBAR FILTER -->
+        <aside class="pizza-sidebar">
+
+            <form method="get" th:action="@{/pizza}" class="pizza-filter">
+
+                <!-- SEARCH -->
+                <div class="filter-section">
+                    <input type="text"
+                           name="search"
+                           placeholder="Vyhľadať pizzu"
+                           th:value="${search}" />
+                </div>
+
+                <!-- TAGY -->
+                <div class="filter-section">
+                    <h4>Tagy</h4>
+                    <div th:each="tag : ${tags}">
+                        <label class="checkbox">
+                            <input type="checkbox"
+                                   name="tags"
+                                   th:value="${tag.id}"
+                                   th:checked="${selectedTags != null and selectedTags.contains(tag.id)}" />
+                            <span th:text="${tag.name}"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- INGREDIENCIE -->
+                <div class="filter-section">
+                    <h4>Ingrediencie</h4>
+                    <div class="ingredients-list">
+                        <label class="checkbox"
+                               th:each="ing : ${allIngredients}">
+                            <input type="checkbox"
+                                   name="ingredients"
+                                   th:value="${ing.id}"
+                                   th:checked="${selectedIngredients != null and selectedIngredients.contains(ing.id)}" />
+                            <span th:text="${ing.name}"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="filter-btn">
+                    Filtrovať
+                </button>
+
+            </form>
+        </aside>
+
+        <!-- CONTENT -->
+        <section class="pizza-content">
+
+            <div th:if="${#lists.isEmpty(pizzas)}">
+                <p>Pre zvolené filtre nebola nájdená žiadna pizza.</p>
+            </div>
+
+            <div class="pizza-grid">
+                <div th:each="pizza : ${pizzas}" class="pizza-card">
+
+                    <img th:if="${pizza.imageUrl != null and !#strings.isEmpty(pizza.imageUrl)}"
+                         th:src="@{/images/pizza/{img}(img=${pizza.imageUrl})}"
+                         alt="Pizza"/>
+
+                    <h3 th:text="${pizza.name}"></h3>
+                    <p th:text="${pizza.description}"></p>
+
+                    <a th:href="@{/pizza/{slug}(slug=${pizza.slug})}"
+                       class="detail-link">
+                        Zobraziť detail
+                    </a>
+                </div>
+            </div>
+
+        </section>
+
+    </div>
+</div>
+
+</body>
+</html>

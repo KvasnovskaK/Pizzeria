@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="sk"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<head>
+    <title>Pizzéria</title>
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+</head>
+
+<body>
+<div layout:fragment="content">
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Pravá talianska pizza 🍕</h1>
+            <p>Čerstvé suroviny, tradičné recepty a rýchle doručenie až k vám domov.</p>
+
+            <a th:href="@{/pizza}" class="btn-primary">
+                Pozrieť ponuku
+            </a>
+        </div>
+    </section>
+
+    <!-- PREČO MY -->
+    <section class="features">
+        <h2>Prečo si vybrať nás?</h2>
+
+        <div class="features-grid">
+            <div class="feature">
+                <h3>🍅 Čerstvé suroviny</h3>
+                <p>Každú pizzu pripravujeme z kvalitných a čerstvých ingrediencií.</p>
+            </div>
+
+            <div class="feature">
+                <h3>🔥 Tradičná príprava</h3>
+                <p>Pečieme podľa talianskych receptov v profesionálnych peciach.</p>
+            </div>
+
+            <div class="feature">
+                <h3>🚗 Rýchle doručenie</h3>
+                <p>Objednávku máte u seba čo najskôr – teplú a voňavú.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- AKO TO FUNGUJE -->
+    <section class="steps">
+        <h2>Ako to funguje?</h2>
+
+        <div class="steps-grid">
+            <div class="step">1️⃣ Vyberiete pizzu</div>
+            <div class="step">2️⃣ Vytvoríte objednávku</div>
+            <div class="step">3️⃣ My pripravíme a doručíme</div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <h2>Máte chuť na pizzu?</h2>
+        <a th:href="@{/pizza}" class="btn-secondary">
+            Objednať teraz
+        </a>
+    </section>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.w3.org/1999/xhtml"
+      layout:decorate="~{layout}">
+
+<section layout:fragment="content">
+
+    <div class="email-changed-card">
+
+        <h1>Email bol zmenený</h1>
+        <p>Pre bezpečnosť sa musíte znovu prihlásiť.</p>
+
+        <form th:action="@{/logout}" method="post" class="email-changed-action">
+            <button type="submit" class="btn-primary-full">
+                Odhlásiť a prihlásiť sa znovu
+            </button>
+        </form>
+
+    </div>
+
+</section>
+</html>

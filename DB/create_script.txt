@@ -1,0 +1,124 @@
+CREATE DATABASE IF NOT EXISTS pizzeria
+  DEFAULT CHARACTER SET utf8mb4
+  COLLATE utf8mb4_slovak_ci;
+
+USE pizzeria;
+
+-- USERS
+CREATE TABLE users (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    first_name VARCHAR(50) NOT NULL,
+    last_name VARCHAR(50) NOT NULL,
+    phone VARCHAR(30),
+    address VARCHAR(255),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    profile_image VARCHAR(255)
+
+);
+
+-- ROLES
+CREATE TABLE roles (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(30) NOT NULL UNIQUE,
+    description VARCHAR(255)
+);
+
+-- USER_ROLES
+CREATE TABLE user_roles (
+    user_id BIGINT NOT NULL,
+    role_id BIGINT NOT NULL,
+    PRIMARY KEY (user_id, role_id),
+    FOREIGN KEY (user_id) REFERENCES users(id),
+    FOREIGN KEY (role_id) REFERENCES roles(id)
+);
+
+-- PIZZA
+CREATE TABLE pizza (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    slug VARCHAR(120) NOT NULL UNIQUE,
+    description TEXT,
+    image_url VARCHAR(255),
+    active BOOLEAN DEFAULT TRUE
+);
+
+-- PIZZA SIZE
+CREATE TABLE pizza_size (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    pizza_id BIGINT NOT NULL,
+    size_name VARCHAR(10) NOT NULL,
+    diameter_cm INT NOT NULL,
+    price DECIMAL(6,2) NOT NULL,
+    FOREIGN KEY (pizza_id) REFERENCES pizza(id)
+);
+
+-- INGREDIENT
+CREATE TABLE ingredient (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    allergen_info VARCHAR(100),
+    vegan BOOLEAN DEFAULT FALSE,
+    active BOOLEAN DEFAULT TRUE
+);
+
+-- PIZZA_INGREDIENT
+CREATE TABLE pizza_ingredient (
+    pizza_id BIGINT NOT NULL,
+    ingredient_id BIGINT NOT NULL,
+    PRIMARY KEY (pizza_id, ingredient_id),
+    FOREIGN KEY (pizza_id) REFERENCES pizza(id),
+    FOREIGN KEY (ingredient_id) REFERENCES ingredient(id)
+);
+
+-- TAG
+CREATE TABLE tag (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(50) NOT NULL,
+    slug VARCHAR(60) NOT NULL UNIQUE,
+    active BOOLEAN DEFAULT TRUE
+);
+
+-- PIZZA_TAG
+CREATE TABLE pizza_tag (
+    pizza_id BIGINT NOT NULL,
+    tag_id BIGINT NOT NULL,
+    PRIMARY KEY (pizza_id, tag_id),
+    FOREIGN KEY (pizza_id) REFERENCES pizza(id),
+    FOREIGN KEY (tag_id) REFERENCES tag(id)
+);
+
+-- ORDERS
+CREATE TABLE orders (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    status VARCHAR(30) NOT NULL,
+    total_price DECIMAL(8,2) NOT NULL,
+    delivery_address VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
+-- ORDER_ITEM (historické údaje)
+CREATE TABLE order_item (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    order_id BIGINT NOT NULL,
+    pizza_name VARCHAR(100) NOT NULL,
+    size_name VARCHAR(10) NOT NULL,
+    unit_price DECIMAL(6,2) NOT NULL,
+    quantity INT NOT NULL,
+    FOREIGN KEY (order_id) REFERENCES orders(id)
+);
+
+-- ORDER_ASSIGNMENT
+CREATE TABLE order_assignment (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    order_id BIGINT NOT NULL,
+    user_id BIGINT NOT NULL,
+    role_at_time VARCHAR(30) NOT NULL,
+    assigned_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (order_id) REFERENCES orders(id),
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);

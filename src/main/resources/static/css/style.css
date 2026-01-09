@@ -1,0 +1,128 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+header nav {
+    background: #c62828;
+    padding: 10px;
+}
+
+header nav a {
+    color: white;
+    margin-right: 15px;
+    text-decoration: none;
+}
+
+.pizza-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.pizza-card {
+    border: 1px solid #ddd;
+    padding: 10px;
+    width: 200px;
+}
+
+.inactive-ingredient {
+    color: #999;
+    text-decoration: line-through;
+    font-style: italic;
+}
+
+<style>
+    table.tags-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1rem;
+        font-size: 0.95rem;
+    }
+
+    .tags-table th {
+        background-color: #f3f3f3;
+        text-align: left;
+        padding: 10px;
+        border-bottom: 2px solid #ddd;
+    }
+
+    .tags-table td {
+        padding: 8px 10px;
+        border-bottom: 1px solid #e0e0e0;
+    }
+
+    .tags-table tr:hover {
+        background-color: #fafafa;
+    }
+
+    .tag-active {
+        color: #2e7d32;
+        font-weight: 600;
+    }
+
+    .tag-inactive {
+        color: #c62828;
+        font-weight: 600;
+    }
+
+    .btn-delete {
+        background-color: #d32f2f;
+        color: white;
+        border: none;
+        padding: 4px 10px;
+        cursor: pointer;
+        border-radius: 3px;
+        font-size: 0.85rem;
+    }
+
+    .btn-delete:hover {
+        background-color: #b71c1c;
+    }
+
+    .add-link {
+        display: inline-block;
+        margin-bottom: 10px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+
+    .btn-assign {
+        background-color: #1976d2;
+        color: white;
+        padding: 4px 10px;
+        border-radius: 3px;
+        text-decoration: none;
+        margin-right: 5px;
+    }
+    .btn-assign:hover {
+        background-color: #0d47a1;
+    }
+
+.alert alert-danger {
+    color: #b00020;
+    background-color: #fdecea;
+    border: 1px solid #f5c2c7;
+    padding: 10px 12px;
+    margin: 10px 0;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.field-error {
+    color: #b00020;
+    font-size: 0.9rem;
+    margin-top: 4px;
+}
+
+
+
+
+
+
+
+
+
+</style>
+

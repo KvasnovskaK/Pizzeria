@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="sk"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<div layout:fragment="content">
+
+    <div class="courier-dashboard">
+
+        <!-- ===== READY ORDERS ===== -->
+        <h2>📦 Pripravené objednávky</h2>
+
+        <div th:if="${#lists.isEmpty(readyOrders)}" class="empty-state">
+            <p><em>Aktuálne žiadne objednávky na doručenie.</em></p>
+        </div>
+
+        <div th:if="${not #lists.isEmpty(readyOrders)}"
+             class="orders-list">
+
+            <div th:each="order : ${readyOrders}"
+                 class="order-card ready">
+
+                <div class="order-info">
+                    <strong>Objednávka #<span th:text="${order.id}"></span></strong>
+                </div>
+
+                <div class="order-actions">
+                    <a th:href="@{/courier/orders/{id}(id=${order.id})}"
+                       class="btn-secondary">
+                        Detail
+                    </a>
+
+                    <form th:action="@{/courier/orders/{id}/take(id=${order.id})}"
+                          method="post">
+
+                        <input type="hidden"
+                               th:name="${_csrf.parameterName}"
+                               th:value="${_csrf.token}"/>
+
+                        <button type="submit" class="btn-primary">
+                            Prevziať
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <hr/>
+
+        <!-- ===== MY ORDERS ===== -->
+        <h2>🚚 Moje doručované objednávky</h2>
+
+        <div th:if="${#lists.isEmpty(myOrders)}" class="empty-state">
+            <p><em>Všetky objednávky sú doručené.</em></p>
+        </div>
+
+        <div th:if="${not #lists.isEmpty(myOrders)}"
+             class="orders-list">
+
+            <div th:each="order : ${myOrders}"
+                 class="order-card delivering">
+
+                <div class="order-info">
+                    <strong>Objednávka #<span th:text="${order.id}"></span></strong>
+                    <span class="status delivering">📦 Doručuje sa</span>
+                </div>
+
+                <div class="order-actions">
+                    <a th:href="@{/courier/orders/{id}(id=${order.id})}"
+                       class="btn-secondary">
+                        Detail
+                    </a>
+
+                    <form th:if="${order.status == 'delivering'}"
+                          th:action="@{/courier/orders/{id}/finish(id=${order.id})}"
+                          method="post">
+
+                        <input type="hidden"
+                               th:name="${_csrf.parameterName}"
+                               th:value="${_csrf.token}"/>
+
+                        <button type="submit" class="btn-success">
+                            ✅ Doručená
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+</html>

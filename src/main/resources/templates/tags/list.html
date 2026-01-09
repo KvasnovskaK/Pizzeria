@@ -1,0 +1,88 @@
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.w3.org/1999/xhtml"
+      layout:decorate="~{layout}">
+
+<section layout:fragment="content">
+
+    <div class="admin-page">
+
+        <a th:href="@{/admin}" class="back-link">
+            ← Späť na administráciu
+        </a>
+
+        <!-- ALERTY -->
+        <div th:if="${error}" class="alert alert-error">
+            <span th:text="${error}"></span>
+        </div>
+
+        <div th:if="${success}" class="alert alert-success">
+            <span th:text="${success}"></span>
+        </div>
+
+        <div class="admin-header">
+            <h1>Tagy</h1>
+
+            <a class="btn-primary" th:href="@{/admin/tags/new}">
+                + Pridať tag
+            </a>
+        </div>
+
+        <div class="table-wrapper">
+            <table class="admin-table">
+
+                <thead>
+                <tr>
+                    <th>Názov</th>
+                    <th>Aktívny</th>
+                    <th>Akcie</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="tag : ${tags}">
+                    <td th:text="${tag.name}"></td>
+
+                    <td>
+                        <span th:if="${tag.active}" class="status active">áno</span>
+                        <span th:unless="${tag.active}" class="status inactive">nie</span>
+                    </td>
+
+                    <td class="actions">
+
+                        <!-- Aktivovať / Deaktivovať -->
+                        <form th:action="@{/admin/tags/toggle/{id}(id=${tag.id})}"
+                              method="post"
+                              class="inline-form">
+                            <button type="submit"
+                                    th:text="${tag.active} ? 'Deaktivovať' : 'Aktivovať'"
+                                    th:classappend="${tag.active} ? 'btn-danger' : 'btn-success'">
+                            </button>
+                        </form>
+
+                        <!-- Zmazať -->
+                        <form th:action="@{/admin/tags/delete/{id}(id=${tag.id})}"
+                              method="post"
+                              class="inline-form"
+                              onsubmit="return confirm('Naozaj chcete zmazať tag?');">
+                            <button type="submit" class="btn-delete">
+                                Zmazať
+                            </button>
+                        </form>
+
+                        <!-- Priradenie -->
+                        <a th:href="@{/admin/tags/assign/{id}(id=${tag.id})}"
+                           class="btn-secondary">
+                            Priradenie
+                        </a>
+
+                    </td>
+                </tr>
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+
+</section>
+</html>
